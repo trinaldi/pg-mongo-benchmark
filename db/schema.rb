@@ -10,14 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_03_24_125212) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_24_125722) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "pg_trgm"
 
   create_table "products", force: :cascade do |t|
     t.string "name"
     t.string "normalized_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["normalized_name"], name: "index_products_on_normalized_name_trigram", opclass: :gin_trgm_ops, using: :gin
   end
 end
