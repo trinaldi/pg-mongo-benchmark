@@ -1,17 +1,9 @@
 class Product < ApplicationRecord
+  extend ProductSearchable
   before_validation :normalize_name
 
   validates :name, presence: true
   validates :normalized_name, presence: true
-
-
-  def self.search(query)
-    tokens = normalize_string(query).split
-
-    tokens.reduce(all) do |rel, token|
-      rel.where("normalized_name LIKE ?", "%#{token}%")
-    end.limit(10)
-  end
 
   private
 
@@ -25,5 +17,9 @@ class Product < ApplicationRecord
       .gsub(/\p{Mn}/, "")
       .downcase
       .strip
+  end
+
+  def self.apply_token_filter(scope, token)
+    scope.where("normalized_name LIKE ?", "%#{token}%")
   end
 end

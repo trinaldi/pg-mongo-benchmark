@@ -24,5 +24,9 @@ RSpec.describe Product, type: :model do
     it "não retorna resultado irrelevante" do
       expect(Product.search("cerveja")).to be_empty
     end
+
+    x.report("MongoDB regex:") do
+      100.times { ProductMongo.search("com g").to_a }
+    end
   end
 end
